@@ -31,6 +31,7 @@ git's, to clone the tap (the one you use for loaapp already), and a token in
 ```sh
 export HOMEBREW_GITHUB_API_TOKEN=<your token>   # in your shell's profile
 brew tap loaapp/tap
+brew trust loaapp/tap                           # Homebrew 7 loads no formula from an untrusted tap
 brew install arbor
 arbor --version
 ```
