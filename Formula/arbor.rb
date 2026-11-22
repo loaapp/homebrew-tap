@@ -7,6 +7,10 @@ class Arbor < Formula
   version "0.1.0"
   license :cannot_represent
 
+  # the node type-checks an app with tsc, which it looks for on PATH and in
+  # Homebrew's bin; without it every build skips the check (typecheck/skipped)
+  depends_on "typescript"
+
   on_macos do
     on_arm do
       url "https://github.com/loaapp/arbor/releases/download/v0.1.0/arbor-v0.1.0-darwin-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
@@ -31,5 +35,12 @@ class Arbor < Formula
 
   test do
     assert_match "v0.1.0", shell_output("#{bin}/arbor --version")
+    # a new app builds with the type check made, and a type error fails it
+    system bin/"arbor", "init", "--name", "tapcheck", "--dir", testpath/"app"
+    cd testpath/"app" do
+      refute_match "typecheck/skipped", shell_output("#{bin}/arbor build --json")
+      (testpath/"app/app.ts").append_lines 'const x: number = "no";'
+      assert_match "TS2322", shell_output("#{bin}/arbor build --json 2>&1", 2)
+    end
   end
 end
