@@ -4,7 +4,7 @@ require_relative "../lib/private_release"
 class Arbor < Formula
   desc "Durable, event-sourced runtime for trees of actors"
   homepage "https://github.com/loaapp/arbor"
-  version "0.2.2"
+  version "0.2.4"
   license :cannot_represent
 
   # the node type-checks an app with tsc, which it looks for on PATH and in
@@ -13,19 +13,19 @@ class Arbor < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/loaapp/arbor/releases/download/v0.2.2/arbor-v0.2.2-darwin-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "fa2c07ca1423f0c7adcf59e63f7f32b46130d51bcf7b37089206e2086bbeff1c"
+      url "https://github.com/loaapp/arbor/releases/download/v0.2.4/arbor-v0.2.4-darwin-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "5ec78e223258828e39e588b9a9f17f85e664ffbee02444b062c81096c1e859a4"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/loaapp/arbor/releases/download/v0.2.2/arbor-v0.2.2-linux-amd64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "216edf51738159924d74eb432c459f5e719553556bb2d56a77d7764367dea7a5"
+      url "https://github.com/loaapp/arbor/releases/download/v0.2.4/arbor-v0.2.4-linux-amd64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "cc9e96934cf0ae3accedf7984076965e7e46e9e1ee48b69d99857c45fae8b6fe"
     end
     on_arm do
-      url "https://github.com/loaapp/arbor/releases/download/v0.2.2/arbor-v0.2.2-linux-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "b2f11897331460cad607af1f4fe30b17958223164ac2f752f1f4fae3eb079133"
+      url "https://github.com/loaapp/arbor/releases/download/v0.2.4/arbor-v0.2.4-linux-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "dbee4a156f2e84185266a9eb11b253655ab6e4821b0079f12cd64a0d2ace5049"
     end
   end
 
@@ -34,7 +34,7 @@ class Arbor < Formula
   end
 
   test do
-    assert_match "v0.2.2", shell_output("#{bin}/arbor --version")
+    assert_match "v0.2.4", shell_output("#{bin}/arbor --version")
     # a new app builds with the type check made, and a type error fails it
     system bin/"arbor", "init", "--name", "tapcheck", "--dir", testpath/"app"
     cd testpath/"app" do
