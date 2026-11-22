@@ -18,9 +18,12 @@
 | Formula | What it is |
 |---|---|
 | **arbor** | the `arbor` binary: Arbor's node and its CLI, from the latest release of [loaapp/arbor](https://github.com/loaapp/arbor) |
+| **workspace** | the Workspace daemon, from the latest release of [loaapp/workspace](https://github.com/loaapp/workspace), with a `brew services` LaunchAgent (`run.loa.workspace`, loopback, logs in `~/Library/Logs/Workspace/`) |
 
-Platforms: macOS on Apple silicon (the binary is signed with Loa's Developer ID and
-notarized), and Linux on amd64 and arm64.
+Platforms: arbor for macOS on Apple silicon, workspace for macOS on Apple silicon and
+Intel (the darwin binaries are signed with Loa's Developer ID and notarized), and both for
+Linux on amd64 and arm64. The token below must read loaapp/workspace as well to install
+workspace.
 
 ## Install
 
@@ -45,7 +48,7 @@ A fine-grained personal access token on GitHub (Settings → Developer settings 
 Fine-grained tokens):
 
 - **Resource owner:** loaapp
-- **Repository access:** only `loaapp/arbor`
+- **Repository access:** only `loaapp/arbor` (and `loaapp/workspace`, for workspace)
 - **Permissions:** Contents, read-only (Metadata, read-only, comes with it)
 
 Homebrew hands this variable to the download and to nothing else. Without it the
@@ -55,9 +58,18 @@ install stops and says the repository is private. A token that cannot read
 `gh auth token` works too, if your `gh` login can read loaapp/arbor. It carries more
 access than the download needs.
 
+## Workspace as a service
+
+`brew install workspace` prints the steps (its caveats): write the configuration once under
+`~/Library/Application Support/run.loa.workspace/config/`, set `root` to your repository (and
+`listen`, if 127.0.0.1:7443 is taken), mint a token with `workspace token new`, then
+`brew services start workspace`. The daemon runs as you, comes back at login and listens on
+loopback. `brew services stop workspace` stops it. The formula writes nothing under your home.
+
 ## How it is updated
 
-`Formula/arbor.rb` is written by loaapp/arbor's release workflow, never by hand. After a
+`Formula/arbor.rb` is written by loaapp/arbor's release workflow, and `Formula/workspace.rb`
+by loaapp/workspace's, never by hand. After a
 `v*` tag is released, the workflow writes the formula from the release's
 `checksums.txt` (`scripts/tap-formula.sh` there) and pushes it here. The download
 strategy for a private repository's release assets is `lib/private_release.rb`. It
