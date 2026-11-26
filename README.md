@@ -19,11 +19,14 @@
 |---|---|
 | **arbor** | the `arbor` binary: Arbor's node and its CLI, from the latest release of [loaapp/arbor](https://github.com/loaapp/arbor) |
 | **workspace** | the Workspace daemon, from the latest release of [loaapp/workspace](https://github.com/loaapp/workspace), with a `brew services` LaunchAgent (`run.loa.workspace`, loopback, logs in `~/Library/Logs/Workspace/`) |
+| **edge** | the `edge` CLI, the operator's tool for Loa Edge Services, from the latest `edge-v*` release of [loaapp/loa-edge-services](https://github.com/loaapp/loa-edge-services) |
 
 Platforms: arbor for macOS on Apple silicon, workspace for macOS on Apple silicon and
 Intel (the darwin binaries are signed with Loa's Developer ID and notarized), and both for
-Linux on amd64 and arm64. The token below must read loaapp/workspace as well to install
-workspace.
+Linux on amd64 and arm64. edge is for macOS on Apple silicon and Linux on amd64 and arm64;
+its darwin binary carries the Go linker's ad-hoc signature, not Loa's Developer ID, and is not
+notarized. The token below must read loaapp/workspace as well to install workspace, and
+loaapp/loa-edge-services to install edge.
 
 ## Install
 
@@ -68,8 +71,9 @@ loopback. `brew services stop workspace` stops it. The formula writes nothing un
 
 ## How it is updated
 
-`Formula/arbor.rb` is written by loaapp/arbor's release workflow, and `Formula/workspace.rb`
-by loaapp/workspace's, never by hand. After a
+`Formula/arbor.rb` is written by loaapp/arbor's release workflow, `Formula/workspace.rb`
+by loaapp/workspace's, and `Formula/edge.rb` by loaapp/loa-edge-services' (on an `edge-v*` tag,
+`scripts/tap-formula-edge.sh` there), never by hand. After a
 `v*` tag is released, the workflow writes the formula from the release's
 `checksums.txt` (`scripts/tap-formula.sh` there) and pushes it here. The download
 strategy for a private repository's release assets is `lib/private_release.rb`. It
