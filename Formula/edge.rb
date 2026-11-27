@@ -4,24 +4,24 @@ require_relative "../lib/private_release"
 class Edge < Formula
   desc "Operator CLI for Loa Edge Services"
   homepage "https://github.com/loaapp/loa-edge-services"
-  version "0.1.0"
+  version "0.2.0"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/loaapp/loa-edge-services/releases/download/edge-v0.1.0/edge-v0.1.0-darwin-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "8e0ade6c609b240c9489d35fb1bd78b38147c9bcb3b656c4274eb6647877b23e"
+      url "https://github.com/loaapp/loa-edge-services/releases/download/edge-v0.2.0/edge-v0.2.0-darwin-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "1eda9562e955c9400275fa22c0f2cf82d98ae82113a01421549976a4b4309a0b"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/loaapp/loa-edge-services/releases/download/edge-v0.1.0/edge-v0.1.0-linux-amd64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "830927ed62da575dbfdddf77b379d72eb83606401c16def10ac76260c9b75b8e"
+      url "https://github.com/loaapp/loa-edge-services/releases/download/edge-v0.2.0/edge-v0.2.0-linux-amd64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "2bd1fd893fb0ed44f2fb9e0a76c22441a77fe80b2c06e4460fdef19d1f0647f7"
     end
     on_arm do
-      url "https://github.com/loaapp/loa-edge-services/releases/download/edge-v0.1.0/edge-v0.1.0-linux-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "9dcac296521bf844828b75bb1251225564b4ed5133dc9e59af8ba3b10bfdd016"
+      url "https://github.com/loaapp/loa-edge-services/releases/download/edge-v0.2.0/edge-v0.2.0-linux-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "993f4e0c2ed89d2ec83bedb6c9af9968c54429c6fcc02fd41f4878525349ce4d"
     end
   end
 
@@ -30,6 +30,6 @@ class Edge < Formula
   end
 
   test do
-    assert_match "v0.1.0", shell_output("#{bin}/edge --version")
+    assert_match "v0.2.0", shell_output("#{bin}/edge --version")
   end
 end
