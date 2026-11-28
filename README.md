@@ -19,7 +19,8 @@
 |---|---|
 | **arbor** | the `arbor` binary: Arbor's node and its CLI, from the latest release of [loaapp/arbor](https://github.com/loaapp/arbor) |
 | **workspace** | the Workspace daemon, from the latest release of [loaapp/workspace](https://github.com/loaapp/workspace), with a `brew services` LaunchAgent (`run.loa.workspace`, loopback, logs in `~/Library/Logs/Workspace/`) |
-| **loa** | the `loa` CLI, Loa's command line (tenants, apps, identity, usage and sandboxes; `edge` until 0.3.0), from the latest `loa-v*` release of [loaapp/loa-edge-services](https://github.com/loaapp/loa-edge-services) |
+| **loa** | Loa's command line for customers and their agents (tokens, usage, sandboxes), from the latest `loa-v*` release of [loaapp/loa-edge-services](https://github.com/loaapp/loa-edge-services) |
+| **loa-admin** | Loa's operators' command line (tenants, apps, identity and billing, over the admin API; `edge` until 0.3.0), from the same release |
 
 Platforms: arbor for macOS on Apple silicon, workspace for macOS on Apple silicon and
 Intel (the darwin binaries are signed with Loa's Developer ID and notarized), and both for
@@ -72,8 +73,8 @@ loopback. `brew services stop workspace` stops it. The formula writes nothing un
 ## How it is updated
 
 `Formula/arbor.rb` is written by loaapp/arbor's release workflow, `Formula/workspace.rb`
-by loaapp/workspace's, and `Formula/loa.rb` by loaapp/loa-edge-services' (on a `loa-v*` tag,
-`scripts/tap-formula-loa.sh` there), never by hand. After a
+by loaapp/workspace's, and `Formula/loa.rb` and `Formula/loa-admin.rb` by loaapp/loa-edge-services' (on a `loa-v*` tag,
+`scripts/tap-formula.sh` there), never by hand. After a
 `v*` tag is released, the workflow writes the formula from the release's
 `checksums.txt` (`scripts/tap-formula.sh` there) and pushes it here. The download
 strategy for a private repository's release assets is `lib/private_release.rb`. It
