@@ -4,24 +4,24 @@ require_relative "../lib/private_release"
 class Loa < Formula
   desc "Loa's command line for customers and agents: sign-in, keys, tokens, usage, sandboxes and Circles"
   homepage "https://github.com/loaapp/loa-edge-services"
-  version "0.7.0"
+  version "0.8.0"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.7.0/loa-v0.7.0-darwin-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "f045707daed3ff90eec82413aba108914a5a1ea5018e9062a535fc0d161889fd"
+      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.8.0/loa-v0.8.0-darwin-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "c1338224951d669db43f78050b9d3cea2d4256024cdc2aac30afaf5888fe2656"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.7.0/loa-v0.7.0-linux-amd64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "11405221e5d34bb7dfa087ace4d2acd7cb51aefffbbb23aaaa52a370033aa59b"
+      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.8.0/loa-v0.8.0-linux-amd64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "9e89989b807a8b91771d2b6a4b983ea9b889b40df89f9307f88a4a8148f292fe"
     end
     on_arm do
-      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.7.0/loa-v0.7.0-linux-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "e245cca27a24a63a05c2ebfe3d1274d3a58f841657e78bcfd8da9e9df65623e2"
+      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.8.0/loa-v0.8.0-linux-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "eb2fa18e959057b71325ad2e67c037f650dee37f7601a9f7da2c9e78228004a1"
     end
   end
 
@@ -30,6 +30,6 @@ class Loa < Formula
   end
 
   test do
-    assert_match "v0.7.0", shell_output("#{bin}/loa --version")
+    assert_match "v0.8.0", shell_output("#{bin}/loa --version")
   end
 end
