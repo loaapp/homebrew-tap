@@ -4,24 +4,24 @@ require_relative "../lib/private_release"
 class Loa < Formula
   desc "Loa's command line for customers and agents: sign-in, keys, tokens, usage, sandboxes and Circles"
   homepage "https://github.com/loaapp/loa-edge-services"
-  version "0.10.2"
+  version "0.11.0"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.10.2/loa-v0.10.2-darwin-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "24ea585a66bbc5af41c9835965eba490cec06b123150126a90318aa0671fad30"
+      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.11.0/loa-v0.11.0-darwin-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "1c3ba26ed54f475edd150f40260e6b226db06d07b4cd8cd070498e07b4e1d5cf"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.10.2/loa-v0.10.2-linux-amd64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "28a598d7a6add4ec887566bc20cc5238382a7c3410cd5a96cf9d6e5242b023a5"
+      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.11.0/loa-v0.11.0-linux-amd64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "e0d5ed2ec84c061d376a7f6e178ea6a9f40c951f3af3d5f8281e3f74666346e9"
     end
     on_arm do
-      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.10.2/loa-v0.10.2-linux-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "4ca7e131d2a43fba7939849dd284deba02b1d6f7f418b0fb2c8c73bdf6d45816"
+      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.11.0/loa-v0.11.0-linux-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "2d484bdf33f715a9aaae431e3827d620be1ce6aa6f36aca14c69f013fb55bdca"
     end
   end
 
@@ -30,6 +30,6 @@ class Loa < Formula
   end
 
   test do
-    assert_match "v0.10.2", shell_output("#{bin}/loa --version")
+    assert_match "v0.11.0", shell_output("#{bin}/loa --version")
   end
 end
