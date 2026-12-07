@@ -4,24 +4,24 @@ require_relative "../lib/private_release"
 class LoaAdmin < Formula
   desc "Loa's operators' command line: tenants, apps, identity and billing"
   homepage "https://github.com/loaapp/loa-edge-services"
-  version "0.12.0"
+  version "0.13.0"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.12.0/loa-admin-v0.12.0-darwin-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "0a2faf5847b69607e2b58ea05b26de58a237294a70b12a31af4e9e88e7152dc0"
+      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.13.0/loa-admin-v0.13.0-darwin-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "68e0de064df5b26e8464f16d1f5695f5305a1822cddb4c0ff5e352adbab872b3"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.12.0/loa-admin-v0.12.0-linux-amd64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "31ef0ab2e3b66892b7130847dbfdf1a6283934315994463fc0eb847e90688186"
+      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.13.0/loa-admin-v0.13.0-linux-amd64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "6e862ee2ce0dbf23698e241327403ce5b6a5ff1de46d077c44b324c4cafef36e"
     end
     on_arm do
-      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.12.0/loa-admin-v0.12.0-linux-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "866f65ef6be16b4d5b38fea053f0b2a1567a63a769f4f4b55923439b011ee975"
+      url "https://github.com/loaapp/loa-edge-services/releases/download/loa-v0.13.0/loa-admin-v0.13.0-linux-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "78d39a4db2b61ac3bb864d8fef27b28ad22507dad31110ca72f0d1225a9953b9"
     end
   end
 
@@ -30,6 +30,6 @@ class LoaAdmin < Formula
   end
 
   test do
-    assert_match "v0.12.0", shell_output("#{bin}/loa-admin --version")
+    assert_match "v0.13.0", shell_output("#{bin}/loa-admin --version")
   end
 end
