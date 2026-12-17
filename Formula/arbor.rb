@@ -4,7 +4,7 @@ require_relative "../lib/private_release"
 class Arbor < Formula
   desc "Durable, event-sourced runtime for trees of actors"
   homepage "https://github.com/loaapp/arbor"
-  version "0.2.10"
+  version "0.2.11"
   license :cannot_represent
 
   # the node type-checks an app with tsc, which it looks for on PATH and in
@@ -13,19 +13,19 @@ class Arbor < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/loaapp/arbor/releases/download/v0.2.10/arbor-v0.2.10-darwin-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "ccb957afea90d082854507578c81722a93233a03f1956bb491afea72e02835d4"
+      url "https://github.com/loaapp/arbor/releases/download/v0.2.11/arbor-v0.2.11-darwin-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "680a20edd2e0493c352e05c741e6124cc6e2ca4f6092b411e65428dbfc3ae73b"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/loaapp/arbor/releases/download/v0.2.10/arbor-v0.2.10-linux-amd64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "78fb4289583111de27c95be894f53d5fee3f1d9c10fd175bc351e03f3e3086dc"
+      url "https://github.com/loaapp/arbor/releases/download/v0.2.11/arbor-v0.2.11-linux-amd64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "7308da9a6e440203124987bb0597efa2d1167c4416af0c440f32c93f0a9dd245"
     end
     on_arm do
-      url "https://github.com/loaapp/arbor/releases/download/v0.2.10/arbor-v0.2.10-linux-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "e3f36edb68d24a3a973f47c29ca3e68f23aadf9993e9ad31bebe6b9edcc7c2e8"
+      url "https://github.com/loaapp/arbor/releases/download/v0.2.11/arbor-v0.2.11-linux-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      sha256 "fde27f4c1a1f9b70fb7bbb896cbc9f884284b64166a45a11486e310fb29a6d87"
     end
   end
 
@@ -34,7 +34,7 @@ class Arbor < Formula
   end
 
   test do
-    assert_match "v0.2.10", shell_output("#{bin}/arbor --version")
+    assert_match "v0.2.11", shell_output("#{bin}/arbor --version")
     # a new app builds with the type check made, and a type error fails it
     system bin/"arbor", "init", "--name", "tapcheck", "--dir", testpath/"app"
     cd testpath/"app" do
