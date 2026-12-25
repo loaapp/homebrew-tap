@@ -1,11 +1,9 @@
 # Written by loaapp/arbor's release (scripts/tap-formula.sh): not edited by hand.
-require_relative "../lib/private_release"
-
 class Arbor < Formula
   desc "Durable, event-sourced runtime for trees of actors"
   homepage "https://github.com/loaapp/arbor"
   version "0.3.0"
-  license :cannot_represent
+  license "MIT"
 
   # the node type-checks an app with tsc, which it looks for on PATH and in
   # Homebrew's bin; without it every build skips the check (typecheck/skipped)
@@ -13,18 +11,18 @@ class Arbor < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/loaapp/arbor/releases/download/v0.3.0/arbor-v0.3.0-darwin-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      url "https://github.com/loaapp/arbor/releases/download/v0.3.0/arbor-v0.3.0-darwin-arm64.tar.gz"
       sha256 "067c124e8f8f24f67c0350ce08d9b6f5699d6511ffa867c9d0c04adc4ca9c8e2"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/loaapp/arbor/releases/download/v0.3.0/arbor-v0.3.0-linux-amd64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      url "https://github.com/loaapp/arbor/releases/download/v0.3.0/arbor-v0.3.0-linux-amd64.tar.gz"
       sha256 "ff46373264b0b67d5476bce740bfec433f938ca36cb52696ad76301d762d67ec"
     end
     on_arm do
-      url "https://github.com/loaapp/arbor/releases/download/v0.3.0/arbor-v0.3.0-linux-arm64.tar.gz", using: GitHubPrivateReleaseDownloadStrategy
+      url "https://github.com/loaapp/arbor/releases/download/v0.3.0/arbor-v0.3.0-linux-arm64.tar.gz"
       sha256 "3d4655bdeed4506e7c4173c5374e63717b0fbae634fd33033e8028d59a1c4ebf"
     end
   end
